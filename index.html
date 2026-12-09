@@ -595,7 +595,7 @@
           b.setAttribute("aria-label", "Voir la fiche de " + l.titre);
 
           var img = document.createElement("img");
-          img.src = "assets/" + l.img;
+          img.src = l.img;
           img.alt = "Couverture de " + l.titre;
           img.loading = "lazy";
           b.appendChild(img);
@@ -657,7 +657,7 @@
           var haut = document.createElement("div");
           haut.className = "fiche-haut";
           var img = document.createElement("img");
-          img.src = "assets/" + l.img;
+          img.src = l.img;
           img.alt = "Couverture de " + l.titre;
           haut.appendChild(img);
 
