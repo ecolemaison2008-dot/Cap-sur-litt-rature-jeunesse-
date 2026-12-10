@@ -1,4 +1,4 @@
-const CACHE = "club-de-lecture-v1";
+const CACHE = "club-de-lecture-v2";
 const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
@@ -8,22 +8,11 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).then((rep) => {
+  e.respondWith(fetch(e.request).then((rep) => {
+    if (rep && rep.ok && new URL(e.request.url).origin === self.location.origin) {
       const copie = rep.clone();
-      caches.open(CACHE).then((c) => c.put("./index.html", copie));
-      return rep;
-    }).catch(() => caches.match("./index.html")));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then((enCache) => {
-    const reseau = fetch(e.request).then((rep) => {
-      if (rep && rep.ok && new URL(e.request.url).origin === self.location.origin) {
-        const copie = rep.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copie));
-      }
-      return rep;
-    }).catch(() => enCache);
-    return enCache || reseau;
-  }));
+      caches.open(CACHE).then((c) => c.put(e.request.mode === "navigate" ? "./index.html" : e.request, copie));
+    }
+    return rep;
+  }).catch(() => caches.match(e.request.mode === "navigate" ? "./index.html" : e.request)));
 });
