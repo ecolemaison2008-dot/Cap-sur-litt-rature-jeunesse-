@@ -114,7 +114,9 @@
       .intro h1 { font-size: 2rem; font-weight: 800; margin: 0 0 10px; color: #fff4d6; letter-spacing: 0.01em; }
       .intro { max-width: 100%; min-width: 0; }
       .intro h1 { overflow-wrap: break-word; }
-      .intro p { margin: 0 0 10px; color: #dbe4f5; font-size: 1.05rem; max-width: 46em; overflow-wrap: break-word; }
+      p, li { text-align: justify; }
+      .intro li { text-align: justify; }
+      .intro p { margin: 0 0 10px; color: #dbe4f5; font-size: 1.05rem; max-width: 100%; text-align: justify; overflow-wrap: break-word; }
       .intro p:last-child { margin-bottom: 4px; }
       .intro p strong { color: #ffffff; }
       .intro .filet-or {
@@ -330,13 +332,13 @@
         cursor: pointer; padding: 12px 4px; min-height: 44px;
       }
       @media (prefers-color-scheme: dark) { .aide summary { color: var(--or-vif); } }
-      .aide .contenu { max-width: 52em; }
+      .aide .contenu { max-width: 100%; text-align: justify; }
       .aide h3 { margin: 22px 0 6px; font-size: 1.12rem; }
       .aide p { margin: 0 0 10px; }
       .aide table { border-collapse: collapse; margin: 8px 0 4px; width: 100%; }
       .aide th, .aide td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
       .aide th { color: var(--texte-doux); }
-      .pied { margin-top: 36px; color: var(--texte-doux); font-size: 0.92rem; max-width: 52em; }
+      .pied { margin-top: 36px; color: var(--texte-doux); font-size: 0.92rem; max-width: 100%; }
 
       /* ---------- Signature ---------- */
       .signature {
