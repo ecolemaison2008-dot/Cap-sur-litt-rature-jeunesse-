@@ -1,6 +1,6 @@
 {
-  "name": "Classification des romans — Club de lecture",
-  "short_name": "Club de lecture",
+  "name": "Cap sur Littérature — Classification des romans",
+  "short_name": "Cap sur Littérature",
   "description": "312 livres jeunesse classés par cycle scolaire pour les parents, avec couvertures, aperçus, points de vigilance et ISBN à emprunter à la bibliothèque municipale.",
   "lang": "fr",
   "start_url": "./",
