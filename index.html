@@ -213,15 +213,27 @@
         border-radius: 999px; padding: 8px 18px; cursor: pointer; font-weight: 600;
       }
       .filtres {
-        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
+        display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
       }
+      .filtres .groupe-reco { display: flex; align-items: center; gap: 6px; }
+      .filtres .recherche { flex: 1 1 auto; min-width: 200px; }
+      .filtres .groupe-reco + .recherche { margin-top: 0; }
+      .listes-filtres { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; }
+      .filtres { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+      .filtres .listes-filtres { grid-column: 1 / -1; }
+      body[data-vue="tel"] .filtres { display: flex; }
+      body[data-vue="tel"] .listes-filtres { flex-wrap: wrap; }
+      .listes-filtres select { flex: 1 1 0; min-width: 0; padding: 8px 8px; font-size: 0.95rem; } .puce { padding: 6px 10px; font-size: 0.92rem; }
+      .groupe-reco { flex-wrap: nowrap; }
+      .puce { white-space: nowrap; }
+      body[data-vue="tel"] .filtres { flex-wrap: wrap; } body[data-vue="tel"] .groupe-reco { flex-wrap: wrap; }
       .filtres select {
         padding: 8px 12px;
         border: 2px solid var(--bordure); border-radius: 999px;
         background: var(--surface); color: var(--texte);
         max-width: 100%;
       }
-      .filtres label { font-weight: 600; font-size: 0.95rem; color: var(--texte-doux); }
+      .filtres label { font-weight: 600; font-size: 0.95rem; color: var(--texte-doux); white-space: nowrap; }
       .groupe-reco { display: flex; flex-wrap: wrap; gap: 6px; }
       .puce {
         border: 2px solid var(--bordure); background: var(--surface); color: var(--texte);
@@ -491,8 +503,8 @@
       .intro ul.intro-liste li { margin: 0 0 4px; }
       .signe-avertissement { width: 22px; height: 22px; flex: none; vertical-align: -5px; }
       .cycle-carte.cycle-averti { border-color: var(--or); background: var(--or-fond); }
-      .cycle-carte .signal { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ambre); font-size: 0.85rem; margin-top: 4px; }
-      .badge.cycle-averti { background: var(--or-fond); color: var(--ambre); border: 1px solid var(--or); }
+      .cycle-carte .signal { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; margin-top: 4px; }
+      .badge.cycle-averti { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
       .badge.cycle-averti .signe-avertissement { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
       #zone-impression { display: none; }
       @media print {
@@ -529,7 +541,7 @@
           </div>
         </div>
         <p>Cette base de données rassemble des romans jeunesse classés par cycle scolaire, du premier cycle du primaire au deuxième cycle du secondaire. Elle a pour objectif d’aider les parents à guider leurs enfants vers des lectures de qualité, adaptées à leur âge, à leur niveau de lecture et à leur cheminement.</p>
-        <p>Un onglet «&nbsp;Lecteur averti&nbsp;» propose également une sélection de romans reconnus pour leur valeur littéraire, mais dont certains sujets sensibles méritent une attention particulière.</p>
+        <p>Un onglet à part propose également une sélection de romans reconnus pour leur valeur littéraire, mais dont certains sujets méritent une attention particulière.</p>
         <p>Pour chaque roman, vous trouverez&nbsp;:</p>
         <ul class="intro-liste">
           <li>sa couverture;</li>
@@ -572,16 +584,16 @@
       <nav class="cycles" id="cycles" aria-label="Choisir un cycle"></nav>
 
       <div class="outils">
-        <div class="recherche">
-          <input type="search" id="recherche" placeholder="Rechercher un titre, un auteur, un thème…" aria-label="Rechercher un titre, un auteur ou un thème" autocomplete="off" />
-          <button type="button" class="btn-effacer" id="effacer" hidden>Effacer</button>
-        </div>
         <div class="filtres">
           <div class="groupe-reco" role="group" aria-label="Filtrer par recommandation">
             <button type="button" class="puce" data-reco="ok" aria-pressed="false">✅ Sans réserve</button>
-            <button type="button" class="puce" data-reco="note" aria-pressed="false">⚠️ À noter</button>
-            <button type="button" class="puce" data-reco="accomp" aria-pressed="false">📖 Lecture accompagnée</button>
+            <button type="button" class="puce" data-reco="note" aria-pressed="false">⚠️ Avec réserve</button>
           </div>
+          <div class="recherche">
+          <input type="search" id="recherche" placeholder="Rechercher un titre, un auteur, un thème…" aria-label="Rechercher un titre, un auteur ou un thème" autocomplete="off" />
+          <button type="button" class="btn-effacer" id="effacer" hidden>Effacer</button>
+        </div>
+          <div class="listes-filtres">
           <label for="filtre-format">Format</label>
           <select id="filtre-format"><option value="">Tous les formats</option></select>
           <label for="filtre-repere">Repère</label>
@@ -591,12 +603,15 @@
             <option value="Contemporain">Contemporain</option>
             <option value="Patrimonial">Patrimonial</option>
           </select>
+          <label for="filtre-theme">Thèmes</label>
+          <select id="filtre-theme"><option value="">Tous les thèmes</option></select>
           <label for="tri">Tri</label>
           <select id="tri">
             <option value="alpha">Titre, de A à Z</option>
             <option value="ordre">Ordre du répertoire</option>
             <option value="auteur">Auteur, de A à Z</option>
           </select>
+          </div>
         </div>
       </div>
 
@@ -621,12 +636,12 @@
             <p>Indique les thèmes principaux du livre, du plus important au moins important. Les derniers mots signalent, s'il y a lieu, ce qu'il est utile de savoir avant la lecture (peur, scène difficile, morale ambiguë…).</p>
             <h3>Aperçu du livre – mini quatrième de couverture</h3>
             <p>Court résumé, à la manière d'une quatrième de couverture, pour situer l'histoire et donner envie de lire. Il précise aussi, de façon factuelle et mesurée, ce qui aide à juger si le livre convient&nbsp;: fin tragique, scène marquante, version ou édition retenue.</p>
-            <h3><svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 L2 20 Z" fill="#f2b31f" stroke="#7a5b06" stroke-width="1.6" stroke-linejoin="round"/><rect x="11" y="9.5" width="2" height="6" rx="1" fill="#3a2f10"/><circle cx="12" cy="17.6" r="1.3" fill="#3a2f10"/></svg> Lecteur averti</h3>
-            <p>Onglet à part pour des œuvres de grande valeur littéraire qui demandent un lecteur averti, soit par leur contenu (sujets sensibles), soit par leur style exigeant. Le classement repose sur le contenu et non sur l'âge. L'onglet signale qu'une préparation ou un accompagnement est souhaitable et laisse à l'adulte le soin de juger du moment et du lecteur.</p>
+            <h3><svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg> Un onglet à part</h3>
+            <p>Onglet à part pour des œuvres de grande valeur littéraire qui demandent une lecture plus expérimentée, soit par leur contenu, soit par leur style exigeant. Le classement repose sur le contenu et non sur l'âge. L'onglet signale qu'une préparation ou un accompagnement est souhaitable et laisse à l'adulte le soin de juger du moment et du lecteur.</p>
             <h3>Attribution du cycle</h3>
             <p>Le cycle correspond à l'âge où l'enfant peut lire le livre seul et le comprendre. Un livre peut aussi être placé dans un cycle plus élevé si son contenu le demande&nbsp;; l'aperçu le signale alors. Un même roman peut figurer deux fois&nbsp;: le texte original et une version adaptée, chacun dans son cycle. Pour une série, seul le premier tome est classé&nbsp;; les suites sont citées dans l'aperçu.</p>
             <h3>Symboles ✅ ⚠️ 📖</h3>
-            <p>✅ Recommandé sans réserve&nbsp;: peut être proposé en confiance. ⚠️ À noter&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» pour décider si le sujet convient à votre enfant ou mérite un accompagnement. 📖 Lecture accompagnée (Lecteur averti)&nbsp;: à lire avec un adulte ou à discuter ensemble.</p>
+            <p>✅ Recommandé sans réserve&nbsp;: peut être proposé en confiance. ⚠️ Avec réserve&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» pour décider si le sujet convient à votre enfant ou mérite un accompagnement. 📖 Thèmes délicats&nbsp;: à lire avec un adulte ou à discuter ensemble.</p>
             <h3>ISBN et couverture</h3>
             <p>Chaque titre donne l'ISBN de l'édition retenue et sa couverture. Copiez l'ISBN dans le catalogue de votre bibliothèque municipale pour repérer et emprunter le livre&nbsp;; la couverture aide à reconnaître le bon livre sur le rayon.</p>
           </div>
@@ -667,6 +682,10 @@
       (function () {
         "use strict";
         var LIVRES = window.LIVRES || [];
+        LIVRES.forEach(function (l) {
+          if (l.cycle === "Lecteur averti") l.cycle = "Thèmes délicats";
+          if (l.recommandation) l.recommandation = l.recommandation.replace("À noter", "Avec réserve").replace("Lecture accompagnée", "Thèmes délicats").replace("Lecteur mature", "Thèmes délicats");
+        });
 
         var CYCLES = [
           { nom: "1er cycle primaire", age: "environ 6 à 8 ans" },
@@ -674,7 +693,7 @@
           { nom: "3e cycle primaire", age: "environ 10 à 12 ans" },
           { nom: "1er cycle secondaire", age: "environ 12 à 14 ans" },
           { nom: "2e cycle secondaire", age: "environ 14 à 17 ans" },
-          { nom: "Lecteur averti", age: "selon la maturité" }
+          { nom: "Thèmes délicats", age: "" }
         ];
         var ORDRE_CYCLE = {};
         CYCLES.forEach(function (c, i) { ORDRE_CYCLE[c.nom] = i; });
@@ -701,7 +720,7 @@
           l._cherche = sansAccents(l.titre + " " + l.auteur + " " + (l.themes || []).join(" "));
         });
 
-        var etat = { cycle: "", q: "", reco: "", format: "", repere: "", tri: "alpha" };
+        var etat = { cycle: "", q: "", reco: "", format: "", repere: "", theme: "", tri: "alpha" };
 
         var elCycles = document.getElementById("cycles");
         var elGrille = document.getElementById("grille");
@@ -711,6 +730,7 @@
         var elEffacer = document.getElementById("effacer");
         var elFormat = document.getElementById("filtre-format");
         var elRepere = document.getElementById("filtre-repere");
+        var elTheme = document.getElementById("filtre-theme");
         var elTri = document.getElementById("tri");
         var elFiche = document.getElementById("fiche");
         var elFicheCorps = document.getElementById("fiche-corps");
@@ -885,7 +905,7 @@
         btnTous.type = "button";
         btnTous.className = "cycle-carte";
         btnTous.setAttribute("aria-pressed", "true");
-        btnTous.innerHTML = '<span class="nom">Tous les cycles</span><span class="age">toute la sélection</span><span class="nb">' + LIVRES.length + " titres</span>";
+        btnTous.innerHTML = '<span class="nom">Tous les cycles</span><span class="age">toute la sélection</span><span class="nb"></span>';
         btnTous.addEventListener("click", function () { choisirCycle(""); });
         elCycles.appendChild(btnTous);
 
@@ -899,12 +919,12 @@
           b.querySelector(".nom").textContent = c.nom;
           b.querySelector(".age").textContent = c.age;
           b.querySelector(".nb").textContent = compteCycle(c.nom) + " titres";
-          if (c.nom === "Lecteur averti") {
+          if (c.nom === "Thèmes délicats") {
             b.classList.add("cycle-averti");
-            b.setAttribute("aria-label", "Lecteur averti : contenu délicat, à signaler aux parents");
+            b.setAttribute("aria-label", "Thèmes délicats : contenu délicat, à signaler aux parents");
             var signal = document.createElement("span");
             signal.className = "signal";
-            signal.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 L2 20 Z" fill="#f2b31f" stroke="#7a5b06" stroke-width="1.6" stroke-linejoin="round"/><rect x="11" y="9.5" width="2" height="6" rx="1" fill="#3a2f10"/><circle cx="12" cy="17.6" r="1.3" fill="#3a2f10"/></svg>Sujets sensibles';
+            signal.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg>Thèmes délicats';
             b.appendChild(signal);
           }
           b.addEventListener("click", function () { choisirCycle(c.nom); });
@@ -944,6 +964,14 @@
           o.value = f; o.textContent = f;
           elFormat.appendChild(o);
         });
+        var themesTous = [];
+        LIVRES.forEach(function (l) { (l.themes || []).forEach(function (t) { if (themesTous.indexOf(t) === -1) themesTous.push(t); }); });
+        themesTous.sort(function (a, b) { return a.localeCompare(b, "fr"); });
+        themesTous.forEach(function (t) {
+          var o = document.createElement("option");
+          o.value = t; o.textContent = t;
+          elTheme.appendChild(o);
+        });
 
         /* ----- Événements ----- */
         elRecherche.addEventListener("input", function () {
@@ -969,6 +997,7 @@
         });
         elFormat.addEventListener("change", function () { replierAccueil(); etat.format = elFormat.value; afficher(); });
         elRepere.addEventListener("change", function () { replierAccueil(); etat.repere = elRepere.value; afficher(); });
+        elTheme.addEventListener("change", function () { replierAccueil(); etat.theme = elTheme.value; afficher(); });
         elTri.addEventListener("change", function () { replierAccueil(); etat.tri = elTri.value; afficher(); });
 
         /* ----- Affichage ----- */
@@ -977,6 +1006,7 @@
           if (etat.reco && l._reco !== etat.reco) return false;
           if (etat.format && l.format !== etat.format) return false;
           if (etat.repere && l.repere !== etat.repere) return false;
+          if (etat.theme && (l.themes || []).indexOf(etat.theme) === -1) return false;
           if (etat.q) {
             var mots = etat.q.split(/\s+/);
             for (var i = 0; i < mots.length; i++) {
@@ -1048,16 +1078,18 @@
           au.textContent = l.auteur;
           infos.appendChild(au);
 
-          var badgeReco = document.createElement("span");
-          badgeReco.className = "badge " + LIBELLES_RECO[l._reco];
-          badgeReco.textContent = recoStatut(l.recommandation);
-          infos.appendChild(badgeReco);
+          if (l.cycle !== "Thèmes délicats") {
+            var badgeReco = document.createElement("span");
+            badgeReco.className = "badge " + LIBELLES_RECO[l._reco];
+            badgeReco.textContent = recoStatut(l.recommandation);
+            infos.appendChild(badgeReco);
+          }
 
           var badgeCycle = document.createElement("span");
           badgeCycle.className = "badge cycle";
-          if (l.cycle === "Lecteur averti") {
+          if (l.cycle === "Thèmes délicats") {
             badgeCycle.classList.add("cycle-averti");
-            badgeCycle.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 L2 20 Z" fill="#f2b31f" stroke="#7a5b06" stroke-width="1.6" stroke-linejoin="round"/><rect x="11" y="9.5" width="2" height="6" rx="1" fill="#3a2f10"/><circle cx="12" cy="17.6" r="1.3" fill="#3a2f10"/></svg>Lecteur averti';
+            badgeCycle.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg>Thèmes délicats';
           } else {
             badgeCycle.textContent = l.cycle;
           }
