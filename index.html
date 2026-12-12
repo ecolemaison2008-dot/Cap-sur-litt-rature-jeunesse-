@@ -648,6 +648,7 @@
       }
       .intro-texte { border-left: 4px solid var(--jaune-pale); padding: 2px 0 2px 14px; margin: 0 0 4px; }
       .intro-texte p { margin: 0 0 4px; color: var(--texte); }
+      .intro-texte .info-liste[hidden] { display: none; }
       .intro-texte .info-liste { display: block; color: var(--texte-doux); font-size: 0.95rem; }
       .outils { background: var(--surface); }
       .cycles { margin-top: 16px; }
@@ -713,8 +714,8 @@
 
       <div class="cadre-blanc">
         <div class="intro-texte">
-          <p>Du 1er cycle du primaire au 2e cycle du secondaire. Choisissez un cycle, ouvrez la fiche d’un livre (résumé, points de vigilance, ISBN), puis ajoutez-le à votre liste pour l’emprunter à la bibliothèque.</p>
-          <span class="info-liste" id="info-liste">Ajoutez des livres avec le bouton « + Ma liste » sur chaque carte, puis téléchargez votre sélection.</span>
+          <p>Des lectures de qualité pour chaque âge, du 1er cycle du primaire au 2e cycle du secondaire. Ouvrez une fiche pour lire le résumé et les points de vigilance, puis gardez vos coups de cœur dans Ma liste pour la bibliothèque.</p>
+          <span class="info-liste" id="info-liste" hidden>Ajoutez des livres avec le bouton « + Ma liste » sur chaque carte, puis téléchargez votre sélection.</span>
         </div>
 
 
@@ -936,8 +937,9 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
         function majCompteur() {
           var n = livresChoisis().length;
           elCompteurListe.textContent = n;
+          elInfoListe.hidden = n === 0;
           elInfoListe.textContent = n === 0
-            ? "Ajoutez des livres avec le bouton « + Ma liste » sur chaque carte, puis téléchargez votre sélection."
+            ? ""
             : n + (n > 1 ? " livres dans votre liste — touchez « Ma liste » pour la voir et la télécharger." : " livre dans votre liste — touchez « Ma liste » pour le voir et le télécharger.");
           document.querySelectorAll("[data-ajout-idx]").forEach(function (b) {
             var l = LIVRES[Number(b.getAttribute("data-ajout-idx"))];
