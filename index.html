@@ -152,7 +152,7 @@
       /* ---------- Cycles ---------- */
       .cycles {
         display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 10px;
         margin: 18px 0 6px;
         max-width: 100%; min-width: 0;
@@ -240,6 +240,18 @@
         border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 0.97rem;
       }
       .puce[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+      .puce-themes { background: var(--surface); color: #b91c1c; border-color: #b91c1c; }
+      .puce-themes[aria-pressed="true"] { background: var(--surface); border-color: #b91c1c; color: #b91c1c; box-shadow: inset 0 0 0 1px #b91c1c; }
+      .puce[data-reco="ok"] { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+      .puce[data-reco="ok"][aria-pressed="true"] { background: var(--surface); color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+      .puce[data-reco="note"] { background: var(--surface); color: var(--or-texte); border-color: var(--or); }
+      .puce[data-reco="note"][aria-pressed="true"] { background: var(--surface); color: var(--or-texte); border-color: var(--or); box-shadow: inset 0 0 0 1px var(--or); }
+      .filtres .groupe-reco { flex-wrap: nowrap; }
+      .filtres .recherche { min-width: 0; }
+      body[data-vue="tel"] .filtres { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+      body[data-vue="tel"] .groupe-reco { flex-wrap: nowrap; }
+      body[data-vue="tel"] .puce { padding: 6px 8px; font-size: 0.82rem; }
+      body[data-vue="tel"] .recherche input { padding: 8px 12px; font-size: 0.95rem; }
       @media (prefers-color-scheme: dark) { .puce[aria-pressed="true"] { color: var(--accent-texte); } }
       .compte { margin: 14px 2px 4px; color: var(--texte-doux); font-size: 1rem; }
       .compte strong { color: var(--texte); }
@@ -263,6 +275,7 @@
         text-align: left; width: 100%;
         color: var(--texte);
         align-items: flex-start;
+        height: 100%;
         min-width: 0; max-width: 100%;
       }
       .carte img {
@@ -270,8 +283,8 @@
         border-radius: 10px; border: 1px solid var(--bordure);
         background: var(--surface-2); flex: none;
       }
-      .carte .infos { min-width: 0; }
-      .carte h3 { margin: 0 0 2px; font-size: 1.12rem; }
+      .carte .infos { min-width: 0; flex: 1; display: flex; flex-direction: column; align-self: stretch; }
+      .carte h3 { margin: 0 0 2px; font-size: 1.12rem; line-height: 1.25; min-height: 2.5em; }
       .carte .auteur { margin: 0 0 6px; color: var(--texte-doux); font-weight: 600; }
       .carte .meta { margin: 0 0 8px; font-size: 0.92rem; color: var(--texte-doux); }
       .badge {
@@ -283,7 +296,7 @@
       .badge.accomp { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
       @media (prefers-color-scheme: dark) { .badge.accomp { border-color: var(--bleu); } }
       .badge.cycle { background: var(--surface-2); color: var(--texte-doux); }
-      .themes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+      .themes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; margin-bottom: 10px; }
       .theme {
         font-size: 0.85rem; border: 1px solid var(--bordure); border-radius: 999px;
         padding: 1px 9px; color: var(--texte-doux); background: transparent;
@@ -406,7 +419,7 @@
       body[data-vue="pc"] .page { max-width: 1760px; }
       body[data-vue="pc"] .intro { padding: 28px 28px 20px; border-radius: 24px; }
       body[data-vue="pc"] .intro h1 { font-size: 2rem; }
-      body[data-vue="pc"] .cycles { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      body[data-vue="pc"] .cycles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       body[data-vue="pc"] .grille { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
       body[data-vue="pc"] .fiche-haut img { width: 150px; }
       body[data-vue="pc"] dl.details { grid-template-columns: max-content 1fr; gap: 6px 16px; }
@@ -442,7 +455,7 @@
       /* ---------- Bouton ajouter sur les cartes ---------- */
       .carte { position: relative; }
       .btn-ajout {
-        margin-top: 10px;
+        margin-top: auto; align-self: flex-start;
         border: 2px solid var(--accent); background: var(--surface); color: var(--accent);
         border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 700; font-size: 0.93rem;
         min-height: 40px;
@@ -503,7 +516,12 @@
       .intro ul.intro-liste li { margin: 0 0 4px; }
       .signe-avertissement { width: 22px; height: 22px; flex: none; vertical-align: -5px; }
       .cycle-carte.cycle-averti { border-color: var(--or); background: var(--or-fond); }
-      .cycle-carte .signal { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; margin-top: 4px; white-space: nowrap; }
+      .cycle-carte.cycle-averti .nom, .cycle-carte.cycle-averti .age { display: none; }
+      .cycle-carte.cycle-averti .signal { order: 1; }
+      .cycle-carte.cycle-averti .nb { order: 2; margin-top: auto; padding-top: 8px; }
+      .cycle-carte .signal { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-weight: 800; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; border-radius: 999px; padding: 2px 6px; font-size: 0.78rem; margin-top: 4px; white-space: nowrap; max-width: 100%; box-sizing: border-box; align-self: stretch; }
+      .cycle-carte .signal .signe-avertissement { width: 16px; height: 16px; }
+      body[data-vue="tel"] .cycle-carte.cycle-averti { padding: 12px 8px; }
       .badge.cycle-averti { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
       .badge.cycle-averti .signe-avertissement { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
       #zone-impression { display: none; }
@@ -588,6 +606,7 @@
           <div class="groupe-reco" role="group" aria-label="Filtrer par recommandation">
             <button type="button" class="puce" data-reco="ok" aria-pressed="false">✅ Sans réserve</button>
             <button type="button" class="puce" data-reco="note" aria-pressed="false">⚠️ Avec réserve</button>
+            <button type="button" class="puce puce-themes" id="puce-themes" aria-pressed="false">🔔 Thèmes délicats</button>
           </div>
           <div class="recherche">
           <input type="search" id="recherche" placeholder="Rechercher un titre, un auteur, un thème…" aria-label="Rechercher un titre, un auteur ou un thème" autocomplete="off" />
@@ -637,11 +656,13 @@
             <h3>Aperçu du livre – mini quatrième de couverture</h3>
             <p>Court résumé, à la manière d'une quatrième de couverture, pour situer l'histoire et donner envie de lire. Il précise aussi, de façon factuelle et mesurée, ce qui aide à juger si le livre convient&nbsp;: fin tragique, scène marquante, version ou édition retenue.</p>
             <h3><svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg> Un onglet à part</h3>
-            <p>Onglet à part pour des œuvres de grande valeur littéraire qui demandent une lecture plus expérimentée, soit par leur contenu, soit par leur style exigeant. Le classement repose sur le contenu et non sur l'âge. L'onglet signale qu'une préparation ou un accompagnement est souhaitable et laisse à l'adulte le soin de juger du moment et du lecteur.</p>
+            <p>Onglet à part pour des œuvres de grande valeur littéraire qui demandent une lecture plus expérimentée, soit par leur contenu, soit par leur style exigeant. Le classement repose sur le contenu et non sur l'âge.</p>
             <h3>Attribution du cycle</h3>
             <p>Le cycle correspond à l'âge où l'enfant peut lire le livre seul et le comprendre. Un livre peut aussi être placé dans un cycle plus élevé si son contenu le demande&nbsp;; l'aperçu le signale alors. Un même roman peut figurer deux fois&nbsp;: le texte original et une version adaptée, chacun dans son cycle. Pour une série, seul le premier tome est classé&nbsp;; les suites sont citées dans l'aperçu.</p>
-            <h3>Symboles ✅ ⚠️ 📖</h3>
-            <p>✅ Recommandé sans réserve&nbsp;: peut être proposé en confiance. ⚠️ Avec réserve&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» pour décider si le sujet convient à votre enfant ou mérite un accompagnement. 📖 Thèmes délicats&nbsp;: à lire avec un adulte ou à discuter ensemble.</p>
+            <h3>Symboles ✅ ⚠️ 🔔</h3>
+            <p>✅ Recommandé sans réserve&nbsp;: peut être proposé en confiance.<br>
+            ⚠️ Avec réserve&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» pour décider si le sujet convient à votre enfant ou mérite un accompagnement.<br>
+            🔔 Thèmes délicats&nbsp;: c'est une sélection de romans reconnus pour leur valeur littéraire, mais dont certains sujets méritent une attention particulière.</p>
             <h3>ISBN et couverture</h3>
             <p>Chaque titre donne l'ISBN de l'édition retenue et sa couverture. Copiez l'ISBN dans le catalogue de votre bibliothèque municipale pour repérer et emprunter le livre&nbsp;; la couverture aide à reconnaître le bon livre sur le rayon.</p>
           </div>
@@ -651,7 +672,8 @@
       <p class="pied">Les couvertures sont reproduites en petit format à des fins d'identification&nbsp;; elles appartiennent à leurs éditeurs respectifs.</p>
 
       <footer class="signature">
-        Réalisé par Rim Sahli, Parent Éducateur au Québec — Septembre 2026 — Tous droits réservés · © Rim Sahli — reproduction interdite sans autorisation · Pour plus d'informations, consulter le groupe Facebook <a href="https://www.facebook.com/groups/2390655515035307" target="_blank" rel="noopener">Cap sur Littérature – Inspirations et découvertes de livres jeunesse</a> · <a href="mailto:ecole.maison.2008@gmail.com">ecole.maison.2008@gmail.com</a>
+        © École à la Maison — reproduction interdite sans autorisation<br>
+        Pour plus d'informations, consulter le groupe Facebook <a href="https://www.facebook.com/groups/2390655515035307" target="_blank" rel="noopener">Cap sur Littérature – Inspirations et découvertes de livres jeunesse</a> · <a href="mailto:ecole.maison.2008@gmail.com">ecole.maison.2008@gmail.com</a>
       </footer>
     </div>
 
@@ -911,25 +933,19 @@
 
         var boutonsCycle = { "": btnTous };
         CYCLES.forEach(function (c) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "cycle-carte";
-          b.setAttribute("aria-pressed", "false");
-          b.innerHTML = '<span class="nom"></span><span class="age"></span><span class="nb"></span>';
-          b.querySelector(".nom").textContent = c.nom;
-          b.querySelector(".age").textContent = c.age;
-          b.querySelector(".nb").textContent = compteCycle(c.nom) + " titres";
-          if (c.nom === "Thèmes délicats") {
-            b.classList.add("cycle-averti");
-            b.setAttribute("aria-label", "Thèmes délicats : contenu délicat, à signaler aux parents");
-            var signal = document.createElement("span");
-            signal.className = "signal";
-            signal.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg>Thèmes délicats';
-            b.appendChild(signal);
+          if (c.nom !== "Thèmes délicats") {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "cycle-carte";
+            b.setAttribute("aria-pressed", "false");
+            b.innerHTML = '<span class="nom"></span><span class="age"></span><span class="nb"></span>';
+            b.querySelector(".nom").textContent = c.nom;
+            b.querySelector(".age").textContent = c.age;
+            b.querySelector(".nb").textContent = compteCycle(c.nom) + " titres";
+            b.addEventListener("click", function () { choisirCycle(c.nom); });
+            elCycles.appendChild(b);
+            boutonsCycle[c.nom] = b;
           }
-          b.addEventListener("click", function () { choisirCycle(c.nom); });
-          elCycles.appendChild(b);
-          boutonsCycle[c.nom] = b;
 
           var tr = document.createElement("tr");
           var td1 = document.createElement("td");
@@ -940,14 +956,23 @@
           document.getElementById("aide-cycles").appendChild(tr);
         });
 
+        var elPuceThemes = document.getElementById("puce-themes");
         function choisirCycle(nom) {
           replierAccueil();
           etat.cycle = (etat.cycle === nom) ? "" : nom;
           Object.keys(boutonsCycle).forEach(function (k) {
             boutonsCycle[k].setAttribute("aria-pressed", k === etat.cycle ? "true" : "false");
           });
+          elPuceThemes.setAttribute("aria-pressed", etat.cycle === "Thèmes délicats" ? "true" : "false");
           afficher();
         }
+        elPuceThemes.addEventListener("click", function () {
+          etat.reco = "";
+          document.querySelectorAll(".puce[data-reco]").forEach(function (x) {
+            x.setAttribute("aria-pressed", "false");
+          });
+          choisirCycle("Thèmes délicats");
+        });
 
         /* ----- Filtre format ----- */
         var formats = [];
@@ -983,6 +1008,13 @@
             replierAccueil();
             var v = p.getAttribute("data-reco");
             etat.reco = (etat.reco === v) ? "" : v;
+            if (etat.reco && etat.cycle === "Thèmes délicats") {
+              etat.cycle = "";
+              Object.keys(boutonsCycle).forEach(function (k) {
+                boutonsCycle[k].setAttribute("aria-pressed", k === "" ? "true" : "false");
+              });
+              elPuceThemes.setAttribute("aria-pressed", "false");
+            }
             document.querySelectorAll(".puce[data-reco]").forEach(function (x) {
               x.setAttribute("aria-pressed", x.getAttribute("data-reco") === etat.reco ? "true" : "false");
             });
