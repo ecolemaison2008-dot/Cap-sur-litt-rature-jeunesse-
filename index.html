@@ -280,7 +280,7 @@
       }
       .badge.ok { background: var(--vert-fond); color: var(--accent); border: 1px solid var(--accent); }
       .badge.note { background: var(--ambre-fond); color: var(--ambre); border: 1px solid var(--or); }
-      .badge.accomp { background: var(--bleu-fond); color: var(--bleu); border: 1px solid var(--marine); }
+      .badge.accomp { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
       @media (prefers-color-scheme: dark) { .badge.accomp { border-color: var(--bleu); } }
       .badge.cycle { background: var(--surface-2); color: var(--texte-doux); }
       .themes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
@@ -332,7 +332,7 @@
       .reco-bloc { border-radius: var(--rayon-petit); padding: 14px 16px; margin-top: 6px; }
       .reco-bloc.ok { background: var(--vert-fond); }
       .reco-bloc.note { background: var(--ambre-fond); }
-      .reco-bloc.accomp { background: var(--bleu-fond); }
+      .reco-bloc.accomp { background: var(--rouge-fond); }
       .reco-bloc .statut { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
       .reco-bloc .note-texte { margin: 0; }
       .apercu { margin: 0; }
@@ -503,7 +503,7 @@
       .intro ul.intro-liste li { margin: 0 0 4px; }
       .signe-avertissement { width: 22px; height: 22px; flex: none; vertical-align: -5px; }
       .cycle-carte.cycle-averti { border-color: var(--or); background: var(--or-fond); }
-      .cycle-carte .signal { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; margin-top: 4px; }
+      .cycle-carte .signal { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; border-radius: 999px; padding: 2px 8px; font-size: 0.85rem; margin-top: 4px; white-space: nowrap; }
       .badge.cycle-averti { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
       .badge.cycle-averti .signe-avertissement { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
       #zone-impression { display: none; }
@@ -651,7 +651,7 @@
       <p class="pied">Les couvertures sont reproduites en petit format à des fins d'identification&nbsp;; elles appartiennent à leurs éditeurs respectifs.</p>
 
       <footer class="signature">
-        Réalisé par Rim Sahli, Parent Éducateur au Québec — Septembre 2026 — Tous droits réservés · Pour plus d'informations, consulter le groupe Facebook <a href="https://www.facebook.com/groups/2390655515035307" target="_blank" rel="noopener">Cap sur Littérature – Inspirations et découvertes de livres jeunesse</a> · <a href="mailto:ecole.maison.2008@gmail.com">ecole.maison.2008@gmail.com</a>
+        Réalisé par Rim Sahli, Parent Éducateur au Québec — Septembre 2026 — Tous droits réservés · © Rim Sahli — reproduction interdite sans autorisation · Pour plus d'informations, consulter le groupe Facebook <a href="https://www.facebook.com/groups/2390655515035307" target="_blank" rel="noopener">Cap sur Littérature – Inspirations et découvertes de livres jeunesse</a> · <a href="mailto:ecole.maison.2008@gmail.com">ecole.maison.2008@gmail.com</a>
       </footer>
     </div>
 
@@ -933,18 +933,12 @@
 
           var tr = document.createElement("tr");
           var td1 = document.createElement("td");
-          td1.textContent = c.nom + " (" + c.age + ")";
+          td1.textContent = c.nom + (c.age ? " (" + c.age + ")" : "");
           var td2 = document.createElement("td");
           td2.textContent = compteCycle(c.nom);
           tr.appendChild(td1); tr.appendChild(td2);
           document.getElementById("aide-cycles").appendChild(tr);
         });
-        var trTotal = document.createElement("tr");
-        trTotal.innerHTML = "<th scope='row'>Total</th>";
-        var tdTot = document.createElement("td");
-        tdTot.innerHTML = "<strong>" + LIVRES.length + "</strong>";
-        trTotal.appendChild(tdTot);
-        document.getElementById("aide-cycles").appendChild(trTotal);
 
         function choisirCycle(nom) {
           replierAccueil();
@@ -1041,12 +1035,17 @@
           elGrille.appendChild(frag);
           elVide.hidden = liste.length > 0;
           elCompte.innerHTML = "";
-          var fort = document.createElement("strong");
-          fort.textContent = liste.length + (liste.length > 1 ? " livres" : " livre");
-          elCompte.appendChild(fort);
-          elCompte.appendChild(document.createTextNode(
-            " sur " + LIVRES.length + (etat.cycle ? " — " + etat.cycle + " (" + ageCycle(etat.cycle) + ")" : "")
-          ));
+          var filtreActif = etat.cycle || etat.reco || etat.format || etat.repere || etat.theme || etat.q;
+          if (filtreActif) {
+            var fort = document.createElement("strong");
+            fort.textContent = liste.length + (liste.length > 1 ? " livres" : " livre");
+            elCompte.appendChild(fort);
+            elCompte.appendChild(document.createTextNode(
+              (etat.cycle ? " — " + etat.cycle + (ageCycle(etat.cycle) ? " (" + ageCycle(etat.cycle) + ")" : "") : "")
+            ));
+          } else {
+            elCompte.textContent = "Toute la sélection";
+          }
           majCompteur();
         }
         function ageCycle(nom) {
@@ -1157,13 +1156,20 @@
           au.className = "auteur";
           au.textContent = l.auteur;
           titreBloc.appendChild(au);
-          var badgeReco = document.createElement("span");
-          badgeReco.className = "badge " + l._reco;
-          badgeReco.textContent = recoStatut(l.recommandation);
-          titreBloc.appendChild(badgeReco);
+          if (l.cycle !== "Thèmes délicats") {
+            var badgeReco = document.createElement("span");
+            badgeReco.className = "badge " + l._reco;
+            badgeReco.textContent = recoStatut(l.recommandation);
+            titreBloc.appendChild(badgeReco);
+          }
           var badgeCycle = document.createElement("span");
           badgeCycle.className = "badge cycle";
-          badgeCycle.textContent = l.cycle + " — " + (l.age || ageCycle(l.cycle));
+          if (l.cycle === "Thèmes délicats") {
+            badgeCycle.classList.add("cycle-averti");
+            badgeCycle.innerHTML = '<svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg>Thèmes délicats — ' + (l.age || ageCycle(l.cycle));
+          } else {
+            badgeCycle.textContent = l.cycle + " — " + (l.age || ageCycle(l.cycle));
+          }
           titreBloc.appendChild(badgeCycle);
           haut.appendChild(titreBloc);
 
