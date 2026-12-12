@@ -585,7 +585,7 @@
         <div class="filtres">
           <div class="groupe-reco" role="group" aria-label="Filtrer par recommandation">
             <button type="button" class="puce" data-reco="ok" aria-pressed="false">✅ Sans réserve</button>
-            <button type="button" class="puce" data-reco="note" aria-pressed="false">⚠️ Avec réserve</button>
+            <button type="button" class="puce" data-reco="note" aria-pressed="false">⚠️ Point de vigilance</button>
             <button type="button" class="puce puce-themes" id="puce-themes" aria-pressed="false">🔔 Thèmes délicats</button>
           </div>
           <div class="recherche">
@@ -630,7 +630,7 @@
             <p>Le cycle correspond à l'âge où l'enfant peut lire le livre seul et le comprendre. Lorsqu'une fiche pédagogique existe pour le titre, le niveau qu'elle indique est retenu&nbsp;; sinon, l'âge est vérifié autant que possible auprès de l'éditeur, d'un catalogue ou de sélections reconnues comme Constellations, du ministère de l'Éducation du Québec. Si le contenu le demande, le livre est placé dans un cycle plus élevé, et l'aperçu le signale par ⚠️. Un même roman peut figurer deux fois&nbsp;: le texte original et une version adaptée, chacun dans son cycle. Pour une série, seul le premier tome est classé. Le cycle est un repère, et non un niveau officiel&nbsp;: la maturité et les intérêts varient d'un enfant à l'autre.</p>
             <h3>Symboles ✅ ⚠️ 🔔</h3>
             <p>✅ Recommandé sans réserve&nbsp;: peut être proposé en confiance.<br>
-            ⚠️ Avec réserve&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» de la fiche pour décider si le livre convient à votre enfant ou mérite un accompagnement.<br>
+            ⚠️ Point de vigilance&nbsp;: lisez la rubrique «&nbsp;Recommandation et point de vigilance&nbsp;» de la fiche pour décider si le livre convient à votre enfant ou mérite un accompagnement.<br>
             <svg class="signe-avertissement" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.2L4 15.5h16L18 12.2V9a6 6 0 0 0-6-6z" fill="#b91c1c"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0z" fill="#b91c1c"/></svg> Thèmes délicats&nbsp;: des œuvres de grande valeur littéraire, présentées à part parce que leur contenu ou leur style exigeant demande une lecture plus expérimentée. Elles sont classées selon leur contenu et non selon l'âge.</p>
             <h3>Thèmes</h3>
             <p>Chaque fiche indique les thèmes principaux du livre, du plus important au moins important. Les derniers signalent, s'il y a lieu, ce qu'il est utile de savoir avant la lecture (peur, scène difficile, morale ambiguë…). Le filtre «&nbsp;Thèmes&nbsp;» regroupe ces thèmes en grandes familles&nbsp;; la famille «&nbsp;Points de vigilance&nbsp;» rassemble les livres qui contiennent une scène de peur, de violence ou un sujet difficile.</p>
@@ -683,7 +683,7 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
         var LIVRES = window.LIVRES || [];
         LIVRES.forEach(function (l) {
           if (l.cycle === "Lecteur averti") l.cycle = "Thèmes délicats";
-          if (l.recommandation) l.recommandation = l.recommandation.replace("À noter", "Avec réserve").replace("Lecture accompagnée", "Thèmes délicats").replace("Lecteur mature", "Thèmes délicats");
+          if (l.recommandation) l.recommandation = l.recommandation.replace("À noter", "Point de vigilance").replace("Lecture accompagnée", "Thèmes délicats").replace("Lecteur mature", "Thèmes délicats");
         });
 
         var CYCLES = [
