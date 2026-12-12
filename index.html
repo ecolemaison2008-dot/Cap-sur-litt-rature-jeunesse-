@@ -242,6 +242,10 @@
       .puce[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #ffffff; }
       .puce-themes { background: var(--surface); color: #b91c1c; border-color: #b91c1c; }
       .puce-themes[aria-pressed="true"] { background: var(--surface); border-color: #b91c1c; color: #b91c1c; box-shadow: inset 0 0 0 1px #b91c1c; }
+      @media (prefers-color-scheme: dark) {
+        .puce-themes, .puce-themes[aria-pressed="true"] { color: #fca5a5; border-color: #fca5a5; }
+        .puce-themes[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #fca5a5; }
+      }
       .puce[data-reco="ok"] { background: var(--surface); color: var(--accent); border-color: var(--accent); }
       .puce[data-reco="ok"][aria-pressed="true"] { background: var(--surface); color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
       .puce[data-reco="note"] { background: var(--surface); color: var(--or-texte); border-color: var(--or); }
@@ -561,20 +565,6 @@
         <p>Du 1er cycle du primaire au 2e cycle du secondaire. Choisissez un cycle, ouvrez la fiche d’un livre (résumé, points de vigilance, ISBN), puis ajoutez-le à votre liste pour l’emprunter à la bibliothèque.</p>
       </header>
 
-      <div class="vue-choix">
-        <span class="vue-libelle" id="vue-libelle">Affichage</span>
-        <div class="vue-groupe" role="group" aria-labelledby="vue-libelle">
-          <button type="button" class="vue-btn" id="vue-pc" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Ordinateur
-          </button>
-          <button type="button" class="vue-btn" id="vue-tel" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-            Téléphone
-          </button>
-        </div>
-      </div>
-
       <div class="barre-onglets">
         <button type="button" class="onglet-btn" id="btn-accueil">🏠 Accueil / Comment utiliser</button>
         <button type="button" class="onglet-btn" id="btn-ma-liste">📋 Ma liste <span class="compteur-liste" id="compteur-liste">0</span></button>
@@ -599,7 +589,7 @@
             <button type="button" class="puce puce-themes" id="puce-themes" aria-pressed="false">🔔 Thèmes délicats</button>
           </div>
           <div class="recherche">
-          <input type="search" id="recherche" placeholder="Rechercher un titre, un auteur, un thème…" aria-label="Rechercher un titre, un auteur ou un thème" autocomplete="off" />
+          <input type="search" id="recherche" placeholder="Rechercher un titre, un auteur, un thème, un ISBN…" aria-label="Rechercher un titre, un auteur, un thème ou un ISBN" autocomplete="off" />
           <button type="button" class="btn-effacer" id="effacer" hidden>Effacer</button>
         </div>
           <div class="listes-filtres">
@@ -734,7 +724,7 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
             if (l._groupes.indexOf(g) === -1) l._groupes.push(g);
           });
           l._reco = recoType(l.recommandation);
-          l._cherche = sansAccents(l.titre + " " + l.auteur + " " + (l.themes || []).join(" ") + " " + l._groupes.join(" "));
+          l._cherche = sansAccents(l.titre + " " + l.auteur + " " + (l.themes || []).join(" ") + " " + l._groupes.join(" ") + " " + (l.isbn || "").replace(/[^0-9xX]/g, ""));
         });
 
         var etat = { cycle: "", q: "", reco: "", format: "", repere: "", theme: "", tri: "alpha" };
@@ -866,6 +856,9 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
           window.print();
         });
         document.getElementById("btn-vider").addEventListener("click", function () {
+          var n = Object.keys(maListe).length;
+          if (n === 0) return;
+          if (!window.confirm("Retirer " + (n > 1 ? "les " + n + " livres" : "le livre") + " de votre liste ? Cette action ne peut pas être annulée.")) return;
           maListe = {}; sauvegarderListe(); majCompteur(); rendrePanneau();
         });
         function telecharger(nom, contenu, type) {
@@ -902,17 +895,12 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
         });
 
 
-        /* ----- Choix d'affichage : ordinateur / téléphone ----- */
-        var elVuePc = document.getElementById("vue-pc");
-        var elVueTel = document.getElementById("vue-tel");
-        function choisirVue(v) {
-          document.body.setAttribute("data-vue", v);
-          elVuePc.setAttribute("aria-pressed", v === "pc" ? "true" : "false");
-          elVueTel.setAttribute("aria-pressed", v === "tel" ? "true" : "false");
-        }
-        elVuePc.addEventListener("click", function () { choisirVue("pc"); });
-        elVueTel.addEventListener("click", function () { choisirVue("tel"); });
-        choisirVue(window.innerWidth <= 700 ? "tel" : "pc");
+        /* ----- Affichage ordinateur / téléphone (automatique) ----- */
+        /* L'affichage s'adapte tout seul à la largeur de l'écran. */
+        var mqTel = window.matchMedia("(max-width: 700px)");
+        function majVue() { document.body.setAttribute("data-vue", mqTel.matches ? "tel" : "pc"); }
+        if (mqTel.addEventListener) mqTel.addEventListener("change", majVue); else mqTel.addListener(majVue);
+        majVue();
 
         /* ----- Cartes de cycles ----- */
         function compteCycle(nom) {
@@ -987,7 +975,9 @@ window.LIVRES = [{"cycle": "1er cycle primaire", "age": "environ 6 à 8 ans", "n
         /* ----- Événements ----- */
         elRecherche.addEventListener("input", function () {
           if (elRecherche.value.trim() !== "") replierAccueil();
-          etat.q = sansAccents(elRecherche.value.trim());
+          etat.q = sansAccents(elRecherche.value.trim()).split(/\s+/).map(function (m) {
+            return /^[0-9xX][0-9xX-]{3,}$/.test(m) ? m.replace(/-/g, "") : m;
+          }).join(" ");
           elEffacer.hidden = elRecherche.value === "";
           afficher();
         });
